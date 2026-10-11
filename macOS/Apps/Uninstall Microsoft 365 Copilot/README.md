@@ -5,14 +5,14 @@ Here is example script that will uninstall following Copilot applications:
 - Microsoft 365 Copilot Shim
 
 It performs the following actions:
-1. Checks administrator privileges – Ensures the script runs with root permissions.
-2. Creates log files – Records execution details and results for troubleshooting.
-3. Checks device enrollment (optional) – If `abmcheck=true`, verifies whether the Mac was enrolled through Automated Device Enrollment (ADE/DEP).
-4. Searches for Copilot applications – Checks system-wide and user-specific Applications folders.
-5. Removes applications – Attempts to delete:
+1. **Checks administrator privileges** – Ensures the script runs with root permissions.
+2. **Creates log files** – Records execution details and results for troubleshooting.
+3. **Checks device enrollment (optional)** – If `abmcheck=true`, verifies whether the Mac was enrolled through Automated Device Enrollment (ADE/DEP).
+4. **Searches for Copilot applications** – Checks the system-wide `/Applications` folder and **all users' Applications folders** (`/Users/<username>/Applications`), ensuring that Copilot installations across different user accounts are detected.
+5. **Removes applications** – Attempts to delete:
    - Microsoft 365 Copilot.app
    - Microsoft 365 Copilot Shim.app
-6. Reports results – Logs successful removals or errors.
+6. **Reports results** – Logs successful removals or errors.
 
 > [!IMPORTANT]  
 > If you want to deploy this script only to Mac devices enrolled through Apple Business Manager (ABM) using Automated Device Enrollment (ADE, formerly known as DEP), make sure the following variable from line number 25 is set before deployment:<br>
