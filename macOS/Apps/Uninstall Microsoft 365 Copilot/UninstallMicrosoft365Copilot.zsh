@@ -1,12 +1,14 @@
 #!/bin/zsh
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT License.
 #set -x
+
 ###############################################################################################
 ##
 ## Script to uninstall Microsoft 365 Copilot and Microsoft 365 Copilot Shim
 ##
 ###############################################################################################
 
-## Copyright (c) 2026 Microsoft Corp. All rights reserved.
 ## Scripts are not supported under any Microsoft standard support program or service. The scripts are provided AS IS without warranty of any kind.
 ## Microsoft disclaims all implied warranties including, without limitation, any implied warranties of merchantability or of fitness for a
 ## particular purpose. The entire risk arising out of the use or performance of the scripts and documentation remains with you. In no event shall
