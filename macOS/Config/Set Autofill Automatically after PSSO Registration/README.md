@@ -19,6 +19,15 @@ Logs are written to `/Library/Logs/Microsoft/IntuneScripts/checkPSSO/Check-PSSO.
 - Company Portal installed on the device
 - Platform SSO configured via an Intune SSO extension profile
 
+## Choosing a deployment method
+
+A payloadless PKG is not required to run this script. Choose the deployment method based on how you want the check to be triggered and reported:
+
+- **Payloadless PKG:** Use an Available app assignment to let the user initiate the check from Company Portal after completing PSSO registration, or a Required assignment for automatic deployment. Because this sample runs as a pre-install script, a nonzero exit (for example, when PSSO registration is incomplete) prevents the package from installing. Intune retries failed installations at a subsequent device check-in. An app installation status is not a continuous check of the user's AutoFill setting.
+- **Native shell script policy:** Use [macOS shell scripts in Intune](https://learn.microsoft.com/en-us/intune/device-management/tools/run-shell-scripts-macos) if you only need an administrator-assigned, one-time or scheduled check. Set **Run script as signed-in user** to **No** (root): this sample writes to a system log directory and explicitly runs the PSSO and AutoFill commands in the console user's context. Configure the script frequency and failure retries as appropriate. Monitor script status instead of PKG installation status; this method does not create a user-installable Company Portal app.
+
+For either deployment method, first test on a non-production Mac with PSSO registration incomplete, then complete registration and verify a successful run in the log.
+
 ## Deploying via Payloadless PKG in Intune
 
 A payloadless PKG is an empty package with no payload and no embedded scripts. The `Check-PSSO.zsh` script is added separately as a **pre-install script** when uploading the PKG to Intune.
